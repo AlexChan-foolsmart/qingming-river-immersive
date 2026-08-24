@@ -695,7 +695,7 @@ addCart(cartCow);
 
 const finishLoading = () => loading.classList.add("is-hidden");
 const panoramaTexture = new THREE.TextureLoader().load(
-  "assets/qingming-on99-panorama.png",
+  "assets/qingming-on99-panorama-cattle-cleared.png",
   () => {
     panoramaTexture.colorSpace = THREE.SRGBColorSpace;
     finishLoading();

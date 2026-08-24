@@ -23,7 +23,8 @@ The immersive bridge-and-market prototype is available at <http://localhost:4173
 
 ## Assets
 
-- `assets/qingming-on99-panorama.png`: generated historical panorama using the mascot reference.
+- `assets/qingming-on99-panorama-cattle-cleared.png`: runtime historical panorama with the baked cattle removed so the animated cattle layer does not double-render.
+- `assets/qingming-on99-panorama.png`: original generated panorama retained as the source version.
 - `assets/on99-role-sprites.png`: generated 3×2 role/cattle sprite sheet. Its checkerboard background is removed at runtime with an edge-connected flood-fill, preserving white areas enclosed by each character silhouette.
 - `assets/on99-mascot-turnaround.png`: generated front/side/back/three-quarter reconstruction reference used to guide the higher-detail procedural WebGL doll.
 
