@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Walk inside a low-poly On99 riverside market diorama." />
+    <title>步入汴河 · On99 Immersive</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="immersive.css" />
+  </head>
+  <body>
+    <main class="world-shell">
+      <canvas id="world" tabindex="0" aria-label="Immersive 3D riverside market"></canvas>
+
+      <header class="world-header">
+        <a class="back-link" href="index.html"><span aria-hidden="true">←</span> 返回長卷</a>
+        <div class="place-title">
+          <p>ON99 · IMMERSIVE STUDY 01</p>
+          <h1>步入汴河</h1>
+        </div>
+        <div class="header-actions">
+          <button id="tourButton" type="button" aria-pressed="false">自動導覽</button>
+          <button id="resetButton" type="button">回到橋前</button>
+        </div>
+      </header>
+
+      <section class="intro" id="intro" aria-labelledby="introTitle">
+        <div class="intro-card">
+          <p class="kicker">ENTER THE PAINTING</p>
+          <h2 id="introTitle">畫卷之外，<br />是可以行走的汴河。</h2>
+          <p class="intro-copy">
+            這是虹橋附近的沉浸式概念場景。走近吉祥物、牛車與河岸，拖動視角觀察紙藝世界的空間深度。
+          </p>
+          <button class="enter-button" id="enterButton" type="button">
+            <span>進入畫境</span>
+            <i aria-hidden="true">→</i>
+          </button>
+          <div class="intro-controls">
+            <span><b>WASD / 方向鍵</b> 移動</span>
+            <span><b>拖動畫面</b> 觀看</span>
+            <span><b>點擊角色</b> 對話</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="reticle" aria-hidden="true"><span></span></div>
+
+      <aside class="encounter is-hidden" id="encounter" aria-live="polite">
+        <button id="encounterClose" type="button" aria-label="Close dialogue">×</button>
+        <p class="kicker">ENCOUNTER</p>
+        <h2 id="encounterTitle"></h2>
+        <p id="encounterBody"></p>
+      </aside>
+
+      <div class="world-hud">
+        <div class="location">
+          <span class="location-dot" aria-hidden="true"></span>
+          <div>
+            <p>目前位置</p>
+            <output id="locationLabel">虹橋南岸</output>
+          </div>
+        </div>
+        <p class="hint" id="hint">拖動觀看 · WASD 移動 · 點擊角色</p>
+        <div class="compass" aria-label="Camera direction">
+          <span>北</span>
+          <i id="compassNeedle"></i>
+        </div>
+      </div>
+
+      <div class="touch-controls" aria-label="Movement controls">
+        <button data-move="forward" type="button" aria-label="Move forward">↑</button>
+        <button data-move="left" type="button" aria-label="Move left">←</button>
+        <button data-move="backward" type="button" aria-label="Move backward">↓</button>
+        <button data-move="right" type="button" aria-label="Move right">→</button>
+      </div>
+
+      <div class="loading" id="loading" role="status">
+        <span></span>
+        <p>正在展開畫卷…</p>
+      </div>
+    </main>
+
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "./assets/vendor/three/build/three.module.js"
+        }
+      }
+    </script>
+    <script type="module" src="immersive.js"></script>
+  </body>
+</html>

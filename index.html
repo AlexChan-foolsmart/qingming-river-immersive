@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="A small 2.5D Qingming riverside scroll experiment featuring the on99 mascot."
+    />
+    <title>汴河異遊 · On99 立體長卷</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="assets/qingming-on99-panorama.png" as="image" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div class="identity">
+          <span class="seal" aria-hidden="true">e</span>
+          <div>
+            <p class="eyebrow">ON99 · SCROLL EXPERIMENT 01</p>
+            <h1>汴河異遊</h1>
+          </div>
+        </div>
+
+        <div class="controls" aria-label="View controls">
+          <a class="immersive-link" id="enterImmersive" href="immersive.html" aria-label="Enter immersive scene">
+            <span aria-hidden="true">◇</span>
+            進入畫境
+          </a>
+          <button
+            class="control-button"
+            id="motionToggle"
+            type="button"
+            aria-label="Pause motion"
+            aria-pressed="true"
+          >
+            <span class="control-icon" aria-hidden="true">◉</span>
+            <span data-motion-label>動態</span>
+          </button>
+          <button class="control-button icon-button" id="zoomOut" type="button" aria-label="Zoom out">−</button>
+          <output id="zoomValue" aria-live="polite">100%</output>
+          <button class="control-button icon-button" id="zoomIn" type="button" aria-label="Zoom in">＋</button>
+        </div>
+      </header>
+
+      <section class="viewer" id="viewer" aria-label="Interactive riverside panorama">
+        <div class="scene" id="scene">
+          <img
+            class="panorama"
+            src="assets/qingming-on99-panorama.png"
+            alt="A Song-dynasty riverside market populated by purple on99 mascot characters and cattle"
+            draggable="false"
+          />
+
+          <div class="depth-layer mountains" aria-hidden="true"></div>
+          <div class="depth-layer river-light" aria-hidden="true"></div>
+          <div class="depth-layer paper-grain" aria-hidden="true"></div>
+
+          <div class="actor actor-vendor" data-sprite="0" aria-label="A mascot market vendor swaying with a basket"></div>
+          <div class="actor actor-boat" data-sprite="1" aria-label="A mascot boat worker rowing"></div>
+          <div class="actor actor-traveler" data-sprite="2" aria-label="A mascot traveler walking with a bundle"></div>
+          <div class="actor actor-child" data-sprite="3" aria-label="A small mascot waving"></div>
+          <div class="actor actor-cow" data-sprite="4" aria-label="A grazing low-poly cow"></div>
+          <div class="actor actor-cart" data-sprite="5" aria-label="A low-poly ox pulling a cart"></div>
+
+          <button
+            class="hotspot hotspot-market"
+            type="button"
+            data-title="市井 · The market"
+            data-body="商販角色保留同一雙綠色 e 眼鏡，再用斗笠、竹籃與衣色建立職業差異。"
+            aria-label="Learn about the market characters"
+          ><span></span></button>
+          <button
+            class="hotspot hotspot-bridge"
+            type="button"
+            data-title="虹橋 · The bridge"
+            data-body="遠景人物留在畫卷內，近景角色才使用立體動畫，讓場面豐富而不拖慢手機。"
+            aria-label="Learn about the bridge crowd"
+          ><span></span></button>
+          <button
+            class="hotspot hotspot-cattle"
+            type="button"
+            data-title="牛車 · The ox cart"
+            data-body="牛只採用慢步、低頭與呼吸等低頻動作。安靜的小動作比不停奔跑更接近長卷節奏。"
+            aria-label="Learn about the animated cattle"
+          ><span></span></button>
+          <button
+            class="hotspot hotspot-river"
+            type="button"
+            data-title="汴河 · River traffic"
+            data-body="水面以光影層製造流動感，船夫則是獨立角色層，因此可以有自己的划船節奏。"
+            aria-label="Learn about the river animation"
+          ><span></span></button>
+        </div>
+
+        <div class="edge-shade" aria-hidden="true"></div>
+
+        <aside class="story-card" id="storyCard" aria-live="polite">
+          <button class="story-close" id="storyClose" type="button" aria-label="Close scene note">×</button>
+          <p class="eyebrow">SCENE NOTE</p>
+          <h2 id="storyTitle">拖動畫卷開始遊覽</h2>
+          <p id="storyBody">Drag, scroll, or use ← →. Move the pointer gently to feel the layered depth.</p>
+        </aside>
+
+        <div class="viewer-hud">
+          <p class="gesture-hint"><span aria-hidden="true">↔</span> 拖動探索 · DRAG TO EXPLORE</p>
+          <div class="progress-track" aria-hidden="true">
+            <span class="progress-fill" id="progressFill"></span>
+            <i class="progress-marker" id="progressMarker"></i>
+          </div>
+          <p class="chapter" id="chapterLabel">01 · 市郊</p>
+        </div>
+      </section>
+
+      <footer class="footer-note">
+        <p>概念原型 · 以古畫長卷的觀看節奏，混合低多邊形紙藝角色。</p>
+        <p>CSS 3D · POINTER / WHEEL / KEYBOARD</p>
+      </footer>
+    </main>
+
+    <script src="app.js" defer></script>
+  </body>
+</html>
