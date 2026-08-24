@@ -2,6 +2,10 @@ const SCENE_WIDTH = 3064.5;
 const SCENE_HEIGHT = 1155;
 const SPRITE_COLUMNS = 3;
 const SPRITE_ROWS = 2;
+const SPRITE_SOURCE_RECTS = {
+  4: { x: 420, y: 590, width: 480, height: 390 },
+  5: { x: 900, y: 590, width: 620, height: 390 },
+};
 
 const viewer = document.querySelector("#viewer");
 const scene = document.querySelector("#scene");
@@ -237,24 +241,28 @@ function loadActors() {
 
     document.querySelectorAll("[data-sprite]").forEach((actor) => {
       const spriteIndex = Number(actor.dataset.sprite);
-      const sourceX = (spriteIndex % SPRITE_COLUMNS) * cellWidth;
-      const sourceY = Math.floor(spriteIndex / SPRITE_COLUMNS) * cellHeight;
+      const sourceRect = SPRITE_SOURCE_RECTS[spriteIndex] ?? {
+        x: (spriteIndex % SPRITE_COLUMNS) * cellWidth,
+        y: Math.floor(spriteIndex / SPRITE_COLUMNS) * cellHeight,
+        width: cellWidth,
+        height: cellHeight,
+      };
       const canvas = document.createElement("canvas");
-      canvas.width = cellWidth;
-      canvas.height = cellHeight;
+      canvas.width = sourceRect.width;
+      canvas.height = sourceRect.height;
       const context = canvas.getContext("2d", { willReadFrequently: true });
       context.drawImage(
         spriteSheet,
-        sourceX,
-        sourceY,
-        cellWidth,
-        cellHeight,
+        sourceRect.x,
+        sourceRect.y,
+        sourceRect.width,
+        sourceRect.height,
         0,
         0,
-        cellWidth,
-        cellHeight,
+        sourceRect.width,
+        sourceRect.height,
       );
-      clearConnectedBackground(context, cellWidth, cellHeight);
+      clearConnectedBackground(context, sourceRect.width, sourceRect.height);
       actor.append(canvas);
     });
   });
